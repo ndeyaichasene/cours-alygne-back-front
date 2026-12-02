@@ -1,0 +1,198 @@
+/* Cartes, actions et fenêtres de gestion des cours. */
+.espace-gestion.gestion-cours {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.gestion-cours-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 4px 0;
+}
+
+.gestion-cours-entete h1 {
+  margin: 0 0 6px;
+  color: var(--g-text, #172640);
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -.8px;
+}
+
+.gestion-cours-entete p {
+  margin: 0;
+  color: var(--g-muted, #687891);
+  font-size: 14px;
+}
+
+.gestion-cours .gestion-liste-cours {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 20px;
+}
+
+.espace-gestion .gestion-carte-cours {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid var(--g-border, #e3e9f2);
+  border-radius: 18px;
+  background: var(--g-surface, #fff);
+  box-shadow: 0 6px 24px #20395a08;
+}
+
+.gestion-carte-cours h2 {
+  margin: 0;
+  color: var(--g-text, #172640);
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -.4px;
+  overflow-wrap: anywhere;
+}
+
+.gestion-carte-cours .gestion-cours-description {
+  flex: 1;
+  margin: 0;
+  color: var(--g-muted, #687891);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.gestion-carte-cours .category-badge {
+  background: var(--g-blue-soft, #edf3ff);
+  color: var(--g-bleu, #2563eb);
+  border-color: transparent;
+}
+
+.gestion-actions-cours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--g-border, #e3e9f2);
+}
+
+.espace-gestion .gestion-bouton-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--g-border, #e3e9f2);
+  border-radius: 11px;
+  background: var(--g-surface, #fff);
+  color: var(--g-text, #172640);
+  cursor: pointer;
+  box-shadow: none;
+  transition: background .15s, border-color .15s, color .15s;
+}
+
+.espace-gestion .gestion-bouton-icone svg { flex-shrink: 0; }
+.espace-gestion .gestion-bouton-icone:hover:not(:disabled) {
+  background: var(--g-blue-soft, #edf3ff);
+  color: var(--g-bleu, #2563eb);
+  border-color: var(--g-bleu, #2563eb);
+}
+.espace-gestion .gestion-bouton-icone:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 3px;
+}
+.espace-gestion .gestion-bouton-icone:disabled { opacity: .45; cursor: not-allowed; }
+
+.espace-gestion .gestion-bouton-ajouter {
+  flex-basis: 50px;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+  box-shadow: 0 6px 16px #2563eb25;
+}
+.espace-gestion .gestion-bouton-ajouter svg { width: 26px; height: 26px; }
+.espace-gestion .gestion-bouton-ajouter:hover:not(:disabled) { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.espace-gestion .gestion-bouton-danger { color: #c24151; }
+.espace-gestion .gestion-bouton-danger:hover:not(:disabled) { background: #fff0f2; color: #b4233a; border-color: #e7a4af; }
+
+.espace-gestion .dialogue-gestion-cours {
+  width: min(580px, calc(100vw - 32px));
+  max-width: 580px;
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 24px;
+  overflow-y: auto;
+  border: 1px solid var(--g-border, #dce4ef);
+  border-radius: 18px;
+  background: var(--g-surface, #fff);
+  color: var(--g-text, #172640);
+  box-shadow: 0 28px 80px #0b153b33;
+}
+.espace-gestion .dialogue-gestion-cours:not([open]) { display: none !important; }
+.espace-gestion .dialogue-gestion-cours::backdrop { background: #0b153b99; backdrop-filter: blur(3px); }
+.espace-gestion .dialogue-gestion-cours form { display: grid; gap: 20px; }
+.espace-gestion .dialogue-gestion-cours h2 { margin: 0; color: var(--g-text, #172640); font-size: 23px; line-height: 1.3; letter-spacing: -.5px; }
+.espace-gestion .dialogue-gestion-cours p { margin: 0; line-height: 1.6; }
+.gestion-fenetre-entete { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.espace-gestion .dialogue-gestion-cours .field { display: grid; gap: 8px; }
+.espace-gestion .dialogue-gestion-cours .field label { color: var(--g-text, #172640); font-size: 14px; font-weight: 600; }
+.espace-gestion .dialogue-gestion-cours .field :is(input, select, textarea) { width: 100%; min-width: 0; padding: 12px 14px; border: 1px solid var(--g-border, #dce4ef); border-radius: 10px; background: var(--g-fond, #f6f8fc); color: var(--g-text, #172640); font: inherit; font-size: 16px; }
+.espace-gestion .dialogue-gestion-cours .field textarea { resize: vertical; }
+.espace-gestion .dialogue-gestion-cours .field :is(input, select, textarea):focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+.gestion-fenetre-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; padding-top: 18px; border-top: 1px solid var(--g-border, #dce4ef); }
+.espace-gestion .gestion-fenetre-actions button { width: auto; }
+
+:root[data-theme='dark'] .gestion-bouton-danger { color: #fda4af; }
+:root[data-theme='dark'] .gestion-bouton-danger:hover:not(:disabled) { color: #fecdd3; background: #3b2632; border-color: #a04c60; }
+
+@media (max-width: 480px) {
+  .espace-gestion .gestion-carte-cours { padding: 18px; }
+  .espace-gestion .dialogue-gestion-cours { padding: 20px; }
+  .gestion-actions-cours { gap: 5px; }
+}
+
+/* Même présentation dans l’administration des utilisateurs. */
+.gestion-liste-utilisateurs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 20px;
+}
+.espace-gestion .gestion-carte-utilisateur {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid var(--g-border, #e3e9f2);
+  border-radius: 18px;
+  background: var(--g-surface, #fff);
+  box-shadow: 0 6px 24px #20395a08;
+}
+.gestion-carte-utilisateur h2 { margin: 0; color: var(--g-text, #172640); font-size: 19px; line-height: 1.4; overflow-wrap: anywhere; }
+.gestion-carte-utilisateur h2 small { display: block; color: var(--g-muted, #687891); font-size: 13px; font-weight: 400; }
+.gestion-utilisateur-identite { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.gestion-avatar { display: grid; place-items: center; flex: 0 0 46px; width: 46px; height: 46px; border-radius: 14px; background: var(--g-blue-soft, #edf3ff); color: var(--g-bleu, #2563eb); font-weight: 700; }
+.gestion-carte-utilisateur .category-badge { background: var(--g-blue-soft, #edf3ff); color: var(--g-bleu, #2563eb); border-color: transparent; }
+.gestion-utilisateur-email { margin: 0; color: var(--g-text, #172640); font-size: 15px; overflow-wrap: anywhere; }
+.gestion-utilisateur-verification { margin: 0; color: var(--g-muted, #687891); font-size: 13px; }
+.gestion-filtres { display: grid; grid-template-columns: minmax(0, 1fr) 200px auto; align-items: center; gap: 12px; }
+.gestion-label-masque { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gestion-options { display: grid; gap: 12px; }
+.gestion-options label { display: flex; align-items: center; gap: 10px; color: var(--g-text, #172640); font-size: 14px; }
+.gestion-options input[type='checkbox'] { width: 18px; height: 18px; accent-color: #2563eb; }
+.espace-gestion .dialogue-gestion-cours > .gestion-fenetre-entete { margin-bottom: 20px; }
+.espace-gestion .dialogue-gestion-cours .inscription-apprenant { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+@media (max-width: 600px) {
+  .gestion-filtres { grid-template-columns: minmax(0, 1fr) auto; }
+  .gestion-filtres input { grid-column: 1 / -1; }
+  .espace-gestion .gestion-carte-utilisateur { padding: 18px; }
+}
